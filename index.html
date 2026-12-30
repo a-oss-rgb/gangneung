@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>강릉 여행 플래너 </title>
+    <title>강릉 여행 플래너 | 2027.01</title>
     
     <!-- Pretendard Font -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
@@ -47,26 +47,23 @@
     <!-- Firebase SDK (Real-time Sync) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
         window.firebaseSdk = {
             initializeApp,
-            getAuth,
-            signInAnonymously,
-            signInWithCustomToken,
-            getFirestore,
-            doc,
-            setDoc,
-            onSnapshot
+            getDatabase,
+            ref,
+            set,
+            onValue
         };
 
-        // 기본 Firebase 프로젝트 설정 (소영님 gangneung-trip)
+        // 기본 Firebase 프로젝트 설정 (소영님 gangneung-trip Realtime Database)
         window.DEFAULT_FIREBASE_CONFIG = {
             apiKey: "AIzaSyBr-v23YCSEHcFzIwaY6uvLPRLzzSjpMVg",
             authDomain: "gangneung-trip-1ced0.firebaseapp.com",
+            databaseURL: "https://gangneung-trip-1ced0-default-rtdb.firebaseio.com",
             projectId: "gangneung-trip-1ced0",
-            storageBucket: "gangneung-trip-1ced0.firebaseapp.com",
+            storageBucket: "gangneung-trip-1ced0.firebasestorage.app",
             messagingSenderId: "267144872027",
             appId: "1:267144872027:web:33919e5c9dc8d8fa5a7f7e",
             measurementId: "G-YRBZ9S4RZQ"
@@ -875,14 +872,7 @@
 
                 if (sdk && firebaseConfig) {
                     const app = sdk.initializeApp(firebaseConfig);
-                    db = sdk.getFirestore(app);
-                    auth = sdk.getAuth(app);
-
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await sdk.signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await sdk.signInAnonymously(auth);
-                    }
+                    db = sdk.getDatabase(app);
 
                     isFirebaseActive = true;
                     subscribeToRoom(state.roomCode);
@@ -912,12 +902,12 @@
 
         function subscribeToRoom(roomCode) {
             const sdk = window.firebaseSdk;
-            if (!sdk || !db || !auth.currentUser) return;
-            if (unsubscribeRoom) unsubscribeRoom();
-            const roomRef = sdk.doc(db, 'artifacts', appId, 'public', 'data', 'trips', roomCode);
-            unsubscribeRoom = sdk.onSnapshot(roomRef, (snap) => {
+            if (!sdk || !db) return;
+            if (typeof unsubscribeRoom === 'function') unsubscribeRoom();
+            const roomRef = sdk.ref(db, `trips/${roomCode}`);
+            unsubscribeRoom = sdk.onValue(roomRef, (snap) => {
                 if (snap.exists()) {
-                    const data = snap.data();
+                    const data = snap.val();
                     if (Array.isArray(data.items)) {
                         state.items = data.items;
                         state.totalBudget = data.totalBudget || 600000;
@@ -929,7 +919,7 @@
                     persistState();
                 }
             }, (err) => {
-                console.error('Firestore snapshot error:', err);
+                console.error('Realtime DB error:', err);
                 loadFromLocalStorage();
                 renderAll();
             });
@@ -940,10 +930,10 @@
             try { localStorage.setItem(storageKey, JSON.stringify({ items: state.items, totalBudget: state.totalBudget, mySplitRatio: state.mySplitRatio, prepChecklist: state.prepChecklist })); } catch (e) {}
 
             const sdk = window.firebaseSdk;
-            if (isFirebaseActive && sdk && db && auth.currentUser) {
+            if (isFirebaseActive && sdk && db) {
                 try {
-                    const roomRef = sdk.doc(db, 'artifacts', appId, 'public', 'data', 'trips', state.roomCode);
-                    await sdk.setDoc(roomRef, {
+                    const roomRef = sdk.ref(db, `trips/${state.roomCode}`);
+                    await sdk.set(roomRef, {
                         items: state.items,
                         totalBudget: state.totalBudget,
                         mySplitRatio: state.mySplitRatio,
@@ -951,7 +941,7 @@
                         updatedAt: Date.now()
                     });
                 } catch (err) {
-                    console.error('Firestore save error:', err);
+                    console.error('Realtime DB save error:', err);
                 }
             }
         }
