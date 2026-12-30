@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>강릉 여행 플래너 | 우리만의 강릉 커플 여행</title>
+    <title>강릉 여행 플래너 </title>
     
     <!-- Pretendard Font -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
@@ -43,6 +43,35 @@
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Firebase SDK (Real-time Sync) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        window.firebaseSdk = {
+            initializeApp,
+            getAuth,
+            signInAnonymously,
+            signInWithCustomToken,
+            getFirestore,
+            doc,
+            setDoc,
+            onSnapshot
+        };
+
+        // 기본 Firebase 프로젝트 설정 (소영님 gangneung-trip)
+        window.DEFAULT_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyBr-v23YCSEHcFzIwaY6uvLPRLzzSjpMVg",
+            authDomain: "gangneung-trip-1ced0.firebaseapp.com",
+            projectId: "gangneung-trip-1ced0",
+            storageBucket: "gangneung-trip-1ced0.firebaseapp.com",
+            messagingSenderId: "267144872027",
+            appId: "1:267144872027:web:33919e5c9dc8d8fa5a7f7e",
+            measurementId: "G-YRBZ9S4RZQ"
+        };
+    </script>
 
     <style>
         body {
@@ -823,6 +852,8 @@
         }
 
         // ---- FIREBASE / LOCALSTORAGE SYNC ----
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'gangneung-trip-1ced0';
+
         async function initStorage() {
             const headerCodeEl = document.getElementById('headerRoomCode');
             if (headerCodeEl) headerCodeEl.textContent = state.roomCode;
@@ -830,16 +861,27 @@
             if (roomInputEl) roomInputEl.value = state.roomCode;
 
             try {
-                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                    const firebaseConfig = JSON.parse(__firebase_config);
-                    const app = initializeApp(firebaseConfig);
-                    db = getFirestore(app);
-                    auth = getAuth(app);
+                // module 스크립트 로드 대기 (최대 2초)
+                let retries = 0;
+                while (!window.firebaseSdk && retries < 20) {
+                    await new Promise(r => setTimeout(r, 100));
+                    retries++;
+                }
+
+                const sdk = window.firebaseSdk;
+                const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+                    ? JSON.parse(__firebase_config)
+                    : window.DEFAULT_FIREBASE_CONFIG;
+
+                if (sdk && firebaseConfig) {
+                    const app = sdk.initializeApp(firebaseConfig);
+                    db = sdk.getFirestore(app);
+                    auth = sdk.getAuth(app);
 
                     if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
+                        await sdk.signInWithCustomToken(auth, __initial_auth_token);
                     } else {
-                        await signInAnonymously(auth);
+                        await sdk.signInAnonymously(auth);
                     }
 
                     isFirebaseActive = true;
@@ -869,10 +911,11 @@
         }
 
         function subscribeToRoom(roomCode) {
-            if (!db || !auth.currentUser) return;
+            const sdk = window.firebaseSdk;
+            if (!sdk || !db || !auth.currentUser) return;
             if (unsubscribeRoom) unsubscribeRoom();
-            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'trips', roomCode);
-            unsubscribeRoom = onSnapshot(roomRef, (snap) => {
+            const roomRef = sdk.doc(db, 'artifacts', appId, 'public', 'data', 'trips', roomCode);
+            unsubscribeRoom = sdk.onSnapshot(roomRef, (snap) => {
                 if (snap.exists()) {
                     const data = snap.data();
                     if (Array.isArray(data.items)) {
@@ -896,10 +939,11 @@
             const storageKey = `gangneung_trip_${state.roomCode}`;
             try { localStorage.setItem(storageKey, JSON.stringify({ items: state.items, totalBudget: state.totalBudget, mySplitRatio: state.mySplitRatio, prepChecklist: state.prepChecklist })); } catch (e) {}
 
-            if (isFirebaseActive && db && auth.currentUser) {
+            const sdk = window.firebaseSdk;
+            if (isFirebaseActive && sdk && db && auth.currentUser) {
                 try {
-                    const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'trips', state.roomCode);
-                    await setDoc(roomRef, {
+                    const roomRef = sdk.doc(db, 'artifacts', appId, 'public', 'data', 'trips', state.roomCode);
+                    await sdk.setDoc(roomRef, {
                         items: state.items,
                         totalBudget: state.totalBudget,
                         mySplitRatio: state.mySplitRatio,
