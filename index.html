@@ -51,7 +51,7 @@
             <div>
                 <div class="flex items-center gap-2">
                     <h1 class="text-lg font-extrabold text-slate-900">강릉 여행 플래너</h1>
-                    <span id="roleBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">일반</span>
+                    <span id="roleBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">경준</span>
                 </div>
                 <div class="flex items-center gap-1.5 mt-0.5">
                     <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
@@ -76,19 +76,63 @@
     <!-- 메인 콘텐츠 -->
     <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-4 pb-24">
 
+        <!-- 상단 요약 카드 (D-Day · 확정 숙소 · 날짜별 일정 진행도) -->
+        <section id="topSummarySection" class="space-y-3 mb-4">
+            <div class="rounded-full bg-gradient-to-r from-cyan-500 to-sky-500 text-white px-4 py-2 shadow-sm flex items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span id="dDayBadge" class="bg-white/20 px-2.5 py-0.5 rounded-full text-xs font-extrabold shrink-0">D-6</span>
+                    <span id="dDayText" class="truncate">2027.01.06(수) 강릉 출발!</span>
+                </div>
+                <button id="toggleSummaryBtn" type="button"
+                    class="text-[11px] font-bold bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded-full shrink-0 transition whitespace-nowrap">
+                    접기 ▲
+                </button>
+            </div>
+
+            <div id="summaryDetails" class="space-y-3">
+                <!-- 확정 숙소 카드 -->
+                <div class="bg-gradient-to-br from-indigo-50/80 to-white rounded-2xl p-4 shadow-sm border border-indigo-200/80">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+                                <span class="bg-indigo-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">확정 숙소</span>
+                                <span class="text-xs font-bold text-amber-500">★ 9.5</span>
+                                <span class="text-xs font-bold text-indigo-600">2박 3일</span>
+                            </div>
+                            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">강릉 란타나 호텔 강릉역점</h2>
+                            <p class="text-xs text-slate-600 mt-0.5">강원 강릉시 옥천로 72-7 · 강릉역/중앙시장 도보 5분</p>
+                            <p class="text-xs font-semibold text-indigo-600 mt-1">체크인 1/6(수) 15:00 · 체크아웃 1/8(금) 12:00</p>
+                        </div>
+                        <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xl shadow-sm shrink-0">🛏️</div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-indigo-100 flex-wrap">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <a href="https://www.yeogi.com/domestic-accommodations/50383?checkIn=2027-01-06&checkOut=2027-01-08&personal=2&searchKeyword=%EA%B0%95%EB%A6%89%20%EB%9E%80%ED%83%80%EB%82%98%20%ED%98%B8%ED%85%94%20%EA%B0%95%EB%A6%89%EC%97%AD%EC%A0%90" target="_blank" rel="noopener noreferrer"
+                                class="text-xs font-bold px-3 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white transition shadow-xs">↗ 여기어때</a>
+                            <a href="https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EC%98%A5%EC%B2%9C%EB%A1%9C%2072-7" target="_blank" rel="noopener noreferrer"
+                                class="text-xs font-bold px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white transition shadow-xs">네이버지도</a>
+                            <a href="https://map.kakao.com/link/search/%EA%B0%95%EC%9B%90%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EC%98%A5%EC%B2%9C%EB%A1%9C%2072-7" target="_blank" rel="noopener noreferrer"
+                                class="text-xs font-bold px-3 py-2 rounded-xl bg-amber-300 hover:bg-amber-400 text-slate-900 transition shadow-xs">카카오맵</a>
+                        </div>
+                        <span class="text-[11px] font-semibold text-slate-500">주차 약 12대 가능</span>
+                    </div>
+                </div>
+
+                <!-- 날짜별 일정 진행도 -->
+                <div id="dayProgressGrid" class="grid grid-cols-3 gap-2"></div>
+            </div>
+        </section>
+
         <!-- 일정 탭 -->
         <section id="tab-schedule" class="space-y-4">
-            <!-- 날짜 선택 버튼 -->
             <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
                 <button data-day="1" class="day-btn px-4 py-2 rounded-2xl text-sm font-bold shrink-0 transition">1일차 (1/6 수)</button>
                 <button data-day="2" class="day-btn px-4 py-2 rounded-2xl text-sm font-bold shrink-0 transition">2일차 (1/7 목)</button>
                 <button data-day="3" class="day-btn px-4 py-2 rounded-2xl text-sm font-bold shrink-0 transition">3일차 (1/8 금)</button>
             </div>
 
-            <!-- 날짜별 날씨 카드 -->
             <div id="weatherBanner" class="rounded-2xl p-4 text-white shadow-sm flex items-center justify-between gap-3"></div>
 
-            <!-- 일정 추가 버튼 -->
             <div class="flex items-center justify-between">
                 <h2 id="dayHeading" class="text-base font-bold text-slate-900">1일차 일정</h2>
                 <button id="openAddItemBtn" class="text-xs font-bold bg-sky-50 text-sky-700 hover:bg-sky-100 px-3 py-1.5 rounded-xl border border-sky-200">
@@ -96,41 +140,34 @@
                 </button>
             </div>
 
-            <!-- 일정 카드 리스트 -->
             <div id="scheduleList" class="space-y-3"></div>
-
-            <!-- 자투리 시간(붕 뜰 때) 추천 코스 -->
             <div id="spareTimeSection" class="pt-2"></div>
         </section>
 
-        <!-- 지도 탭 (일정과 분리된 전용 지도 뷰) -->
+        <!-- 지도 탭 -->
         <section id="tab-map" class="hidden space-y-3">
-            <!-- 날짜 선택 버튼 -->
             <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
                 <button data-day="1" class="day-btn px-4 py-2 rounded-2xl text-sm font-bold shrink-0 transition">1일차 (1/6 수)</button>
                 <button data-day="2" class="day-btn px-4 py-2 rounded-2xl text-sm font-bold shrink-0 transition">2일차 (1/7 목)</button>
                 <button data-day="3" class="day-btn px-4 py-2 rounded-2xl text-sm font-bold shrink-0 transition">3일차 (1/8 금)</button>
             </div>
 
-            <!-- 지도 표시 필터 (전체 / 일정만 / 주차만) -->
             <div class="flex gap-1.5 bg-slate-200/70 p-1 rounded-2xl">
                 <button data-mapfilter="all" class="map-filter-btn flex-1 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-sm transition">동선 + 주차</button>
                 <button data-mapfilter="schedule" class="map-filter-btn flex-1 py-1.5 rounded-xl text-xs font-bold text-slate-600 transition">일정만</button>
                 <button data-mapfilter="parking" class="map-filter-btn flex-1 py-1.5 rounded-xl text-xs font-bold text-slate-600 transition">🅿️ 주차만</button>
             </div>
 
-            <!-- 전용 지도 -->
             <div class="bg-white p-2 rounded-2xl shadow-sm border border-slate-200">
                 <div id="map"></div>
             </div>
 
-            <!-- 핀 클릭 시 하단에 표시되는 선택된 일정/주차장 상세 카드 -->
             <div id="mapSelectedCard" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 text-sm text-slate-500">
                 지도 위 번호 핀이나 P(주차장) 핀을 누르면 상세 정보와 길찾기 버튼이 여기에 표시됩니다.
             </div>
         </section>
 
-        <!-- 주차 탭 (자차 여행 전용) -->
+        <!-- 주차 탭 -->
         <section id="tab-parking" class="hidden space-y-4">
             <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-sm">
                 <h2 class="text-base font-bold mb-1">🅿️ 자차 여행 주차장 모아보기</h2>
@@ -159,9 +196,8 @@
             <div id="checklistContainer" class="space-y-4"></div>
         </section>
 
-        <!-- 경비 탭 (관리자 전용) -->
+        <!-- 경비 탭 (소영 전용) -->
         <section id="tab-budget" class="hidden space-y-4">
-            <!-- 요약 카드 -->
             <div class="bg-slate-900 text-white rounded-3xl p-5 shadow-md">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-xs text-slate-300 font-medium">총 실제 지출 금액</span>
@@ -187,10 +223,10 @@
                     </div>
                     <input id="ratioSlider" type="range" min="0" max="100" step="5" value="50" class="w-full accent-sky-400">
                     <p id="settlementText" class="text-sm font-bold text-amber-300 mt-2"></p>
+                    <p id="sharedPaidNote" class="text-[11px] text-slate-400 mt-1 hidden"></p>
                 </div>
             </div>
 
-            <!-- 일정 외 추가 지출 (휴게소, 편의점 등) -->
             <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
                 <h3 class="text-base font-bold text-slate-900 mb-3">+ 일정 외 지출 추가 (휴게소·편의점·주차 등)</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
@@ -219,7 +255,6 @@
                 <div id="extraExpenseList" class="mt-4 space-y-2"></div>
             </div>
 
-            <!-- 카테고리별 지출 -->
             <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
                 <h3 class="text-base font-bold text-slate-900 mb-3">카테고리별 지출</h3>
                 <div id="categoryBreakdown" class="space-y-2 text-sm"></div>
@@ -294,7 +329,7 @@
         </div>
     </div>
 
-    <!-- 빠른 경비 입력 모달 (관리자 전용) -->
+    <!-- 빠른 경비 입력 모달 (소영 전용) -->
     <div id="quickCostModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl w-full max-w-xs p-5 shadow-xl">
             <h3 id="quickCostTitle" class="text-base font-bold text-slate-900 mb-3">경비 입력</h3>
@@ -319,10 +354,26 @@
         </div>
     </div>
 
+    <!-- 총 예산 수정 모달 -->
+    <div id="budgetModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-xs p-5 shadow-xl">
+            <h3 class="text-base font-bold text-slate-900 mb-3">총 예산 수정</h3>
+            <div class="space-y-2 text-sm">
+                <label class="block text-xs font-bold text-slate-500">총 예산 금액 (원)</label>
+                <input id="budgetInput" type="number" inputmode="numeric" placeholder="600000"
+                    class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-lg font-bold focus:outline-none focus:border-sky-500" />
+            </div>
+            <div class="flex gap-2 mt-4">
+                <button id="closeBudgetModalBtn" class="flex-1 py-2.5 bg-slate-100 text-slate-600 font-bold rounded-xl text-sm">취소</button>
+                <button id="saveBudgetModalBtn" class="flex-1 py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl text-sm">저장</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Firebase Realtime Database SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+        import { getDatabase, ref, onValue, set, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBr-v23YCSEHcFzIwaY6uvLPRLzzSjpMVg",
@@ -337,16 +388,49 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
-        window.firebaseDb = { db, ref, onValue, set };
+        window.firebaseDb = { db, ref, onValue, set, update };
         window.dispatchEvent(new Event('firebase-ready'));
     </script>
 
     <!-- 앱 로직 -->
     <script>
+        // XSS 방지 이스케이프 헬퍼
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeAttr(value) {
+            return escapeHtml(value);
+        }
+
+        // 배열/객체 호환 정규화 (기존 배열 데이터와 Firebase 맵 구조 모두 지원)
+        function normalizeCollection(raw) {
+            if (!raw) return [];
+            if (Array.isArray(raw)) return raw.filter(Boolean);
+            if (typeof raw === 'object') {
+                return Object.entries(raw)
+                    .filter(([, val]) => val && typeof val === 'object')
+                    .map(([key, val]) => ({ id: val.id || key, ...val }));
+            }
+            return [];
+        }
+
         const ROOM_PATH = 'trips/gangneung-2027-01-v5';
+        const SHARED_PATH = `${ROOM_PATH}/shared`;
+        const PRIVATE_PATH_PREFIX = `${ROOM_PATH}/privateChecklists`;
         const STORAGE_KEY = 'gn_trip_state_v5';
+        const PENDING_OPS_KEY = 'gn_pending_ops_v7';
         const ADMIN_CODE = '0520';
         const GUEST_CODE = '1225';
+
+        function getPrivateStorageKey(targetRole) {
+            return `gn_private_checklist_${targetRole}_v5`;
+        }
 
         const CATEGORY_STYLE = {
             '식비': 'bg-orange-100 text-orange-700',
@@ -357,7 +441,6 @@
             '기타': 'bg-slate-100 text-slate-700'
         };
 
-        // 날짜별 색상 테마 & 겨울철 예상 날씨 정보
         const DAY_THEMES = {
             1: {
                 name: '1일차 (1/6 수)',
@@ -366,6 +449,8 @@
                 btnInactive: 'bg-white text-sky-700 border border-sky-200',
                 badge: 'bg-sky-100 text-sky-700',
                 border: 'border-l-4 border-l-sky-500',
+                barColor: 'bg-sky-500',
+                textColor: 'text-sky-600',
                 gradient: 'from-sky-500 to-blue-600',
                 weatherIcon: '☀️',
                 weatherTitle: '맑고 쌀쌀함 (강릉 겨울 평년 예상)',
@@ -379,6 +464,8 @@
                 btnInactive: 'bg-white text-violet-700 border border-violet-200',
                 badge: 'bg-violet-100 text-violet-700',
                 border: 'border-l-4 border-l-violet-500',
+                barColor: 'bg-violet-500',
+                textColor: 'text-violet-600',
                 gradient: 'from-violet-500 to-purple-600',
                 weatherIcon: '⛅',
                 weatherTitle: '구름 조금 (야간 실내 관람 추천)',
@@ -392,6 +479,8 @@
                 btnInactive: 'bg-white text-emerald-700 border border-emerald-200',
                 badge: 'bg-emerald-100 text-emerald-700',
                 border: 'border-l-4 border-l-emerald-500',
+                barColor: 'bg-emerald-500',
+                textColor: 'text-emerald-600',
                 gradient: 'from-emerald-500 to-teal-600',
                 weatherIcon: '❄️',
                 weatherTitle: '맑음 (대관령 고지대 강추위 주의)',
@@ -400,7 +489,6 @@
             }
         };
 
-        // 날짜별 자투리 시간(붕 뜰 때) 추천 코스
         const SPARE_TIME_SPOTS = {
             1: [
                 {
@@ -452,7 +540,6 @@
             ]
         };
 
-        // 자차 여행 주차장 모아보기 데이터 (지도 좌표 lat/lng 포함)
         const PARKING_SPOTS = [
             { day: 1, place: '강릉 란타나 호텔 강릉역점', name: '호텔 전용 주차장 / 인근 공영', address: '강원특별자치도 강릉시 옥천로 72-7', fee: '투숙객 무료 (약 12대)', tip: '만차 시 강릉역 또는 인근 공영주차장 이용', lat: 37.7615, lng: 128.9022 },
             { day: 1, place: '강릉 란타나 호텔 (만차 대비)', name: '강릉역 공영주차장', address: '강원특별자치도 강릉시 용지로 176', fee: '유료 (공영)', tip: '호텔 주차장 만차 시 도보 5~7분 거리 대체 주차', lat: 37.7636, lng: 128.8992 },
@@ -470,64 +557,6 @@
             { day: 3, place: '강릉치즈감옥 · 중앙시장', name: '중앙시장 인근 공영주차장', address: '강원특별자치도 강릉시 중앙시장길 14', fee: '유료 (공영)', tip: '3일차 13:00 대관령 가기 전 기념품과 함께 미리 챙기면 좋아요', lat: 37.7545, lng: 128.8992 }
         ];
 
-        const DEFAULT_STATE = {
-            totalBudget: 600000,
-            mySplitRatio: 50,
-            items: [
-                // 1일차 · 1월 6일(수)
-                { id: 'd1-1', day: 1, time: '10:00', title: '출발', address: '강원특별자치도 강릉시 금성로 21', category: '교통', memo: '출발 & 중앙시장·해변·야식', payer: '소영', cost: 0, lat: 37.7544, lng: 128.8986 },
-                { id: 'd1-2', day: 1, time: '13:30', title: '강릉중앙시장 도착 및 시장 먹거리 탐방', address: '강원특별자치도 강릉시 금성로 21', category: '식비', memo: '영업 08:00~19:00 · 추천: 배니닭강정, 모자호떡(아이스크림 호떡), 어묵고로케', payer: '소영', cost: 0, lat: 37.7544, lng: 128.8986 },
-                { id: 'd1-3', day: 1, time: '14:00', title: '곰돌이왕만두 방문', address: '강원특별자치도 강릉시 금성로13번길 12-1', category: '카페/간식', memo: '왕만두 포장·시식; 영업시간 현장 확인 권장 · 추천: 고기왕만두, 김치왕만두', payer: '소영', cost: 0, lat: 37.7540, lng: 128.8983 },
-                { id: 'd1-4', day: 1, time: '15:30', title: '안목해변 산책 및 카페 휴식', address: '안목해변', category: '카페/간식', memo: '추천: 보사노바/엘빈 등 오션뷰 카페 커피 & 디저트', payer: '소영', cost: 0, lat: 37.7725, lng: 128.9475 },
-                { id: 'd1-5', day: 1, time: '17:30', title: '강릉김밥 방문 및 저녁·야식용 포장', address: '강원특별자치도 강릉시 금성로 13번길', category: '식비', memo: '16:00~익일 01:00 운영 · 추천: 강릉김밥, 매운어묵김밥, 꼬막김밥', payer: '소영', cost: 0, lat: 37.7542, lng: 128.8984 },
-                { id: 'd1-6', day: 1, time: '19:00', title: '엄지네포장마차 본점 저녁 식사', address: '강원특별자치도 강릉시 경강로2255번길 21', category: '식비', memo: '11:00~23:00 운영 · 추천: 꼬막무침 비빔밥, 육사시미', payer: '소영', cost: 0, lat: 37.7634, lng: 128.9029 },
-                { id: 'd1-7', day: 1, time: '21:00', title: '숙소 복귀 및 휴식', address: '강원특별자치도 강릉시 옥천로 72-7', category: '숙박', memo: '동화가든 본점·이모네생선찜·강릉치즈감옥은 수요일 휴무라 2일차 이후로 배치', payer: '경준', cost: 130000, lat: 37.7615, lng: 128.9022 },
-
-                // 2일차 · 1월 7일(목)
-                { id: 'd2-1', day: 2, time: '11:00', title: '기상 및 준비', address: '강원특별자치도 강릉시 옥천로 72-7', category: '숙박', memo: '11시 기상 · 런닝맨·초당·아르떼뮤지엄 (여유 동선)', payer: '소영', cost: 0, lat: 37.7615, lng: 128.9022 },
-                { id: 'd2-2', day: 2, time: '12:00', title: '동화가든 본점 점심 식사', address: '강원특별자치도 강릉시 초당순두부길77번길 15', category: '식비', memo: '목요일 07:00~16:00, 17:00~19:00 운영 · 10:30쯤 테이블링 원격줄서기! · 추천: 원조 짬뽕순두부, 초당순두부 백반, 모두부', payer: '소영', cost: 0, lat: 37.7912, lng: 128.9145 },
-                { id: 'd2-3', day: 2, time: '13:30', title: '순두부젤라또 1호점 방문', address: '강원특별자치도 강릉시 초당순두부길 95-5', category: '카페/간식', memo: '09:20~19:30 운영 · 동화가든에서 도보 이동 여유 · 추천: 순두부젤라또, 인절미젤라또, 흑임자젤라또', payer: '소영', cost: 0, lat: 37.7915, lng: 128.9149 },
-                { id: 'd2-4', day: 2, time: '14:30', title: '런닝맨 강릉점 체험', address: '강원특별자치도 강릉시 창해로 307', category: '관광', memo: '10:00~18:00 운영 · 약 2시간 넉넉히 체험 후 16:30쯤 여유롭게 이모네생선찜으로 이동', payer: '소영', cost: 0, lat: 37.7917, lng: 128.9209 },
-                { id: 'd2-5', day: 2, time: '17:00', title: '이모네생선찜 저녁 식사', address: '강원특별자치도 강릉시 가작로 8', category: '식비', memo: '목요일 17:00~19:00 운영 (재료 소진 빠름, 16:40~16:50 도착 추천) · 추천: 모듬생선찜, 가오리찜', payer: '소영', cost: 0, lat: 37.7664, lng: 128.8950 },
-                { id: 'd2-6', day: 2, time: '18:30', title: '아르떼뮤지엄 강릉 관람', address: '강원특별자치도 강릉시 난설헌로 131', category: '관광', memo: '10:00~20:00 운영 (입장 마감 19:00 전 도착 필수 · 저녁 식사 후 여유롭게 관람)', payer: '소영', cost: 0, lat: 37.7885, lng: 128.9098 },
-                { id: 'd2-7', day: 2, time: '20:30', title: '숙소 복귀 및 휴식', address: '강원특별자치도 강릉시 옥천로 72-7', category: '숙박', memo: '동일장칼국수는 목요일 휴무라 3일차 점심으로 배치', payer: '소영', cost: 0, lat: 37.7615, lng: 128.9022 },
-
-                // 3일차 · 1월 8일(금)
-                { id: 'd3-1', day: 3, time: '11:00', title: '기상 및 체크아웃', address: '강원특별자치도 강릉시 옥천로 72-7', category: '숙박', memo: '11시 기상 · 칼국수 & 기념품 → 삼양라운드힐 일직선 귀가', payer: '소영', cost: 0, lat: 37.7615, lng: 128.9022 },
-                { id: 'd3-2', day: 3, time: '12:00', title: '동일장칼국수 점심 식사', address: '강원특별자치도 강릉시 강변로534번길 61', category: '식비', memo: '금요일 10:00~20:20 운영 · 추천: 장칼국수, 감자옹심이, 맑은칼국수', payer: '소영', cost: 0, lat: 37.7647, lng: 128.9016 },
-                { id: 'd3-3', day: 3, time: '13:00', title: '강릉치즈감옥 & 기념품 정리', address: '강원특별자치도 강릉시 중앙시장길 14', category: '카페/간식', memo: '대관령 출발 전 시내에서 미리 챙기기 · 강릉치즈감옥(12:00~20:30) 추천: 치즈감옥, 길감자 · 추천 기념품: 강릉샌드, 강릉커피빵, 초당순두부 쿠키', payer: '소영', cost: 0, lat: 37.7545, lng: 128.8992 },
-                { id: 'd3-4', day: 3, time: '14:00', title: '삼양라운드힐(삼양목장) 이동 및 관람', address: '강원특별자치도 평창군 대관령면 꽃밭양지길 708-9', category: '관광', memo: '09:00~16:30 운영, 겨울철 도로·입장 마감 확인 · 추천: 목장 소프트아이스크림, 삼양라면 간식', payer: '소영', cost: 0, lat: 37.6901, lng: 128.7294 },
-                { id: 'd3-5', day: 3, time: '16:30', title: '여행 일정 종료 및 바로 귀가 출발', address: '강원특별자치도 평창군 대관령면 꽃밭양지길 708-9', category: '교통', memo: '강릉 시내 유턴 없이 대관령에서 바로 귀가 출발!', payer: '소영', cost: 0, lat: 37.6901, lng: 128.7294 }
-            ],
-            extraExpenses: [],
-            prepChecklist: [
-                { id: 'c1', category: '예약', text: '강릉 란타나 호텔 강릉역점 예약 및 주차(약 12대 선착순) 확인', done: true, owner: 'shared' },
-                { id: 'c2', category: '예약', text: '아르떼뮤지엄 강릉 사전 예매 (2일차 18:30 입장 · 마감 19:00 전 도착)', done: false, owner: 'shared' },
-                { id: 'c3', category: '예약', text: '런닝맨 강릉점 사전 예매 / 할인권 확인 (2일차 14:30)', done: false, owner: 'shared' },
-                { id: 'c4', category: '예약', text: '삼양라운드힐(삼양목장) 사전 예매 및 동절기 셔틀·운영 확인 (3일차 14:00)', done: false, owner: 'shared' },
-                { id: 'c5', category: '확인', text: '동화가든 본점 2일차 10:30쯤 테이블링 원격줄서기 미리 걸어두기', done: false, owner: 'shared' },
-                { id: 'c6', category: '확인', text: '이모네생선찜 목요일 영업시간(17:00~19:00) 및 오픈 입장 체크', done: false, owner: 'shared' },
-                { id: 'c7', category: '확인', text: '곰돌이왕만두 당일 영업 여부 현장/전화 확인', done: false, owner: 'shared' },
-                { id: 'c8', category: '확인', text: '삼양라운드힐 겨울철 도로 결빙·통제 및 입장 마감(16:30) 확인', done: false, owner: 'shared' },
-                { id: 'c9', category: '개인', text: '충전기 / 보조배터리', done: false, owner: 'admin' },
-                { id: 'c10', category: '개인', text: '핫팩 / 목도리 / 장갑', done: false, owner: 'guest' }
-            ]
-        };
-
-        let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(DEFAULT_STATE);
-        if (!Array.isArray(state.extraExpenses)) state.extraExpenses = [];
-        let role = sessionStorage.getItem('gn_role') || null; // 'admin' | 'guest'
-        let currentDay = 1;
-        let currentTab = 'schedule';
-        let currentMapFilter = 'all'; // 'all' | 'schedule' | 'parking'
-        let editingItemId = null;
-        let quickCostItemId = null;
-        let selectedItemId = null;
-        let map = null;
-        let markersLayer = null;
-        let isRemoteUpdate = false;
-
-        // 실제 도로명 주소 우선순위 매핑표 (구체적 가게명 우선)
         const PLACE_MAP_QUERY = [
             ['곰돌이왕만두', '강원특별자치도 강릉시 금성로13번길 12-1'],
             ['강릉김밥', '강릉김밥'],
@@ -544,7 +573,6 @@
             ['안목해변', '안목해변'],
             ['란타나', '강원특별자치도 강릉시 옥천로 72-7'],
             ['호텔', '강원특별자치도 강릉시 옥천로 72-7'],
-            ['숙소', '강원특별자치도 강릉시 옥천로 72-7'],
             ['기상', '강원특별자치도 강릉시 옥천로 72-7'],
             ['체크아웃', '강원특별자치도 강릉시 옥천로 72-7'],
             ['강릉중앙시장', '강원특별자치도 강릉시 금성로 21'],
@@ -562,53 +590,367 @@
                     : (item.title || '강릉'));
         }
 
-        function setSyncStatus(ok, text) {
-            const dot = document.getElementById('syncDot');
-            const label = document.getElementById('syncText');
-            if (dot) dot.className = `w-2 h-2 rounded-full ${ok ? 'bg-emerald-500' : 'bg-amber-400'}`;
-            if (label) label.textContent = text;
-        }
+        const DEFAULT_SHARED_STATE = {
+            totalBudget: 600000,
+            mySplitRatio: 50,
+            items: [
+                { id: 'd1-1', day: 1, time: '10:00', title: '출발', address: '강원특별자치도 강릉시 금성로 21', category: '교통', memo: '출발 & 중앙시장·해변·야식', payer: '소영', cost: 0, lat: 37.7544, lng: 128.8986 },
+                { id: 'd1-2', day: 1, time: '13:30', title: '강릉중앙시장 도착 및 시장 먹거리 탐방', address: '강원특별자치도 강릉시 금성로 21', category: '식비', memo: '영업 08:00~19:00 · 추천: 배니닭강정, 모자호떡(아이스크림 호떡), 어묵고로케', payer: '소영', cost: 0, lat: 37.7544, lng: 128.8986 },
+                { id: 'd1-3', day: 1, time: '14:00', title: '곰돌이왕만두 방문', address: '강원특별자치도 강릉시 금성로13번길 12-1', category: '카페/간식', memo: '왕만두 포장·시식; 영업시간 현장 확인 권장 · 추천: 고기왕만두, 김치왕만두', payer: '소영', cost: 0, lat: 37.7540, lng: 128.8983 },
+                { id: 'd1-4', day: 1, time: '15:30', title: '안목해변 산책 및 카페 휴식', address: '안목해변', category: '카페/간식', memo: '추천: 보사노바/엘빈 등 오션뷰 카페 커피 & 디저트', payer: '소영', cost: 0, lat: 37.7725, lng: 128.9475 },
+                { id: 'd1-5', day: 1, time: '17:30', title: '강릉김밥 방문 및 저녁·야식용 포장', address: '강원특별자치도 강릉시 금성로 13번길', category: '식비', memo: '16:00~익일 01:00 운영 · 추천: 강릉김밥, 매운어묵김밥, 꼬막김밥', payer: '소영', cost: 0, lat: 37.7542, lng: 128.8984 },
+                { id: 'd1-6', day: 1, time: '19:00', title: '엄지네포장마차 본점 저녁 식사', address: '강원특별자치도 강릉시 경강로2255번길 21', category: '식비', memo: '11:00~23:00 운영 · 추천: 꼬막무침 비빔밥, 육사시미', payer: '소영', cost: 0, lat: 37.7634, lng: 128.9029 },
+                { id: 'd1-7', day: 1, time: '21:00', title: '숙소 복귀 및 휴식', address: '강원특별자치도 강릉시 옥천로 72-7', category: '숙박', memo: '동화가든 본점·이모네생선찜·강릉치즈감옥은 수요일 휴무라 2일차 이후로 배치', payer: '경준', cost: 130000, lat: 37.7615, lng: 128.9022 },
 
-        function saveState() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            if (window.firebaseDb && !isRemoteUpdate) {
-                const { db, ref, set } = window.firebaseDb;
-                set(ref(db, ROOM_PATH), state)
-                    .then(() => setSyncStatus(true, '실시간 동기화 중'))
-                    .catch((err) => {
-                        console.warn('Firebase 저장 오류:', err);
-                        setSyncStatus(false, '로컬 저장됨 (동기화 지연)');
-                    });
+                { id: 'd2-1', day: 2, time: '11:00', title: '기상 및 준비', address: '강원특별자치도 강릉시 옥천로 72-7', category: '숙박', memo: '11시 기상 · 런닝맨·초당·아르떼뮤지엄 (여유 동선)', payer: '소영', cost: 0, lat: 37.7615, lng: 128.9022 },
+                { id: 'd2-2', day: 2, time: '12:00', title: '동화가든 본점 점심 식사', address: '강원특별자치도 강릉시 초당순두부길77번길 15', category: '식비', memo: '목요일 07:00~16:00, 17:00~19:00 운영 · 10:30쯤 테이블링 원격줄서기! · 추천: 원조 짬뽕순두부, 초당순두부 백반, 모두부', payer: '소영', cost: 0, lat: 37.7912, lng: 128.9145 },
+                { id: 'd2-3', day: 2, time: '13:30', title: '순두부젤라또 1호점 방문', address: '강원특별자치도 강릉시 초당순두부길 95-5', category: '카페/간식', memo: '09:20~19:30 운영 · 동화가든에서 도보 이동 여유 · 추천: 순두부젤라또, 인절미젤라또, 흑임자젤라또', payer: '소영', cost: 0, lat: 37.7915, lng: 128.9149 },
+                { id: 'd2-4', day: 2, time: '14:30', title: '런닝맨 강릉점 체험', address: '강원특별자치도 강릉시 창해로 307', category: '관광', memo: '10:00~18:00 운영 · 약 2시간 넉넉히 체험 후 16:30쯤 여유롭게 이모네생선찜으로 이동', payer: '소영', cost: 0, lat: 37.7917, lng: 128.9209 },
+                { id: 'd2-5', day: 2, time: '17:00', title: '이모네생선찜 저녁 식사', address: '강원특별자치도 강릉시 가작로 8', category: '식비', memo: '목요일 17:00~19:00 운영 (재료 소진 빠름, 16:40~16:50 도착 추천) · 추천: 모듬생선찜, 가오리찜', payer: '소영', cost: 0, lat: 37.7664, lng: 128.8950 },
+                { id: 'd2-6', day: 2, time: '18:30', title: '아르떼뮤지엄 강릉 관람', address: '강원특별자치도 강릉시 난설헌로 131', category: '관광', memo: '10:00~20:00 운영 (입장 마감 19:00 전 도착 필수 · 저녁 식사 후 여유롭게 관람)', payer: '소영', cost: 0, lat: 37.7885, lng: 128.9098 },
+                { id: 'd2-7', day: 2, time: '20:30', title: '숙소 복귀 및 휴식', address: '강원특별자치도 강릉시 옥천로 72-7', category: '숙박', memo: '동일장칼국수는 목요일 휴무라 3일차 점심으로 배치', payer: '소영', cost: 0, lat: 37.7615, lng: 128.9022 },
+
+                { id: 'd3-1', day: 3, time: '11:00', title: '기상 및 체크아웃', address: '강원특별자치도 강릉시 옥천로 72-7', category: '숙박', memo: '11시 기상 · 칼국수 & 기념품 → 삼양라운드힐 일직선 귀가', payer: '소영', cost: 0, lat: 37.7615, lng: 128.9022 },
+                { id: 'd3-2', day: 3, time: '12:00', title: '동일장칼국수 점심 식사', address: '강원특별자치도 강릉시 강변로534번길 61', category: '식비', memo: '금요일 10:00~20:20 운영 · 추천: 장칼국수, 감자옹심이, 맑은칼국수', payer: '소영', cost: 0, lat: 37.7647, lng: 128.9016 },
+                { id: 'd3-3', day: 3, time: '13:00', title: '강릉치즈감옥 & 기념품 정리', address: '강원특별자치도 강릉시 중앙시장길 14', category: '카페/간식', memo: '대관령 출발 전 시내에서 미리 챙기기 · 강릉치즈감옥(12:00~20:30) 추천: 치즈감옥, 길감자 · 추천 기념품: 강릉샌드, 강릉커피빵, 초당순두부 쿠키', payer: '소영', cost: 0, lat: 37.7545, lng: 128.8992 },
+                { id: 'd3-4', day: 3, time: '14:00', title: '삼양라운드힐(삼양목장) 이동 및 관람', address: '강원특별자치도 평창군 대관령면 꽃밭양지길 708-9', category: '관광', memo: '09:00~16:30 운영, 겨울철 도로·입장 마감 확인 · 추천: 목장 소프트아이스크림, 삼양라면 간식', payer: '소영', cost: 0, lat: 37.6901, lng: 128.7294 },
+                { id: 'd3-5', day: 3, time: '16:30', title: '여행 일정 종료 및 바로 귀가 출발', address: '강원특별자치도 평창군 대관령면 꽃밭양지길 708-9', category: '교통', memo: '강릉 시내 유턴 없이 대관령에서 바로 귀가 출발!', payer: '소영', cost: 0, lat: 37.6901, lng: 128.7294 }
+            ],
+            extraExpenses: [],
+            prepChecklist: [
+                { id: 'c1', category: '예약', text: '강릉 란타나 호텔 강릉역점 예약 및 주차(약 12대 선착순) 확인', done: true },
+                { id: 'c2', category: '예약', text: '아르떼뮤지엄 강릉 사전 예매 (2일차 18:30 입장 · 마감 19:00 전 도착)', done: false },
+                { id: 'c3', category: '예약', text: '런닝맨 강릉점 사전 예매 / 할인권 확인 (2일차 14:30)', done: false },
+                { id: 'c4', category: '예약', text: '삼양라운드힐(삼양목장) 사전 예매 및 동절기 셔틀·운영 확인 (3일차 14:00)', done: false },
+                { id: 'c5', category: '확인', text: '동화가든 본점 2일차 10:30쯤 테이블링 원격줄서기 미리 걸어두기', done: false },
+                { id: 'c6', category: '확인', text: '이모네생선찜 목요일 영업시간(17:00~19:00) 및 오픈 입장 체크', done: false },
+                { id: 'c7', category: '확인', text: '곰돌이왕만두 당일 영업 여부 현장/전화 확인', done: false },
+                { id: 'c8', category: '확인', text: '삼양라운드힐 겨울철 도로 결빙·통제 및 입장 마감(16:30) 확인', done: false }
+            ]
+        };
+
+        const DEFAULT_PRIVATE_CHECKLIST = {
+            admin: [{ id: 'p-admin-1', text: '충전기 / 보조배터리', done: false }],
+            guest: [{ id: 'p-guest-1', text: '핫팩 / 목도리 / 장갑', done: false }]
+        };
+
+        function loadLocalState() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+                if (!raw) return structuredClone(DEFAULT_SHARED_STATE);
+                return {
+                    totalBudget: Number.isFinite(Number(raw.totalBudget)) ? Number(raw.totalBudget) : DEFAULT_SHARED_STATE.totalBudget,
+                    mySplitRatio: Number.isFinite(Number(raw.mySplitRatio)) ? Number(raw.mySplitRatio) : DEFAULT_SHARED_STATE.mySplitRatio,
+                    items: normalizeCollection(raw.items),
+                    extraExpenses: normalizeCollection(raw.extraExpenses),
+                    prepChecklist: normalizeCollection(raw.prepChecklist)
+                };
+            } catch {
+                return structuredClone(DEFAULT_SHARED_STATE);
             }
         }
 
-        function connectFirebase() {
-            if (!window.firebaseDb) return;
-            const { db, ref, onValue } = window.firebaseDb;
-            const tripRef = ref(db, ROOM_PATH);
-            onValue(tripRef, (snapshot) => {
-                const data = snapshot.val();
-                if (data) {
-                    isRemoteUpdate = true;
-                    state = {
-                        ...structuredClone(DEFAULT_STATE),
-                        ...data,
-                        extraExpenses: Array.isArray(data.extraExpenses) ? data.extraExpenses : [],
-                        items: Array.isArray(data.items) ? data.items : DEFAULT_STATE.items,
-                        prepChecklist: Array.isArray(data.prepChecklist) ? data.prepChecklist : DEFAULT_STATE.prepChecklist
-                    };
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                    renderAll();
-                    isRemoteUpdate = false;
+        let state = loadLocalState();
+        let role = sessionStorage.getItem('gn_role') || null;
+        let privateList = [];
+        // 항목 단위 오프라인 대기 큐: { [fullDbPath]: valueOrNull }
+        let pendingOps = (() => {
+            try { return JSON.parse(localStorage.getItem(PENDING_OPS_KEY) || '{}') || {}; }
+            catch { return {}; }
+        })();
+
+        let currentDay = 1;
+        let currentTab = 'schedule';
+        let currentMapFilter = 'all';
+        let editingItemId = null;
+        let quickCostItemId = null;
+        let selectedItemId = null;
+        let map = null;
+        let markersLayer = null;
+        let liveWeatherData = null;
+        let summaryExpanded = true;
+
+        function setSummaryExpanded(expanded) {
+            summaryExpanded = expanded;
+            const details = document.getElementById('summaryDetails');
+            const btn = document.getElementById('toggleSummaryBtn');
+            if (details) details.classList.toggle('hidden', !summaryExpanded);
+            if (btn) btn.textContent = summaryExpanded ? '접기 ▲' : '요약 펼치기 ▼';
+        }
+
+        function loadPrivateLocal() {
+            if (!role) { privateList = []; return; }
+            try {
+                const saved = localStorage.getItem(getPrivateStorageKey(role));
+                privateList = saved ? normalizeCollection(JSON.parse(saved)) : structuredClone(DEFAULT_PRIVATE_CHECKLIST[role] || []);
+            } catch {
+                privateList = structuredClone(DEFAULT_PRIVATE_CHECKLIST[role] || []);
+            }
+        }
+
+        function saveLocalAll() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                if (role) {
+                    localStorage.setItem(getPrivateStorageKey(role), JSON.stringify(privateList));
                 }
-                setSyncStatus(true, '실시간 동기화 중');
+            } catch (e) {
+                console.warn('로컬 저장 오류:', e);
+            }
+        }
+
+        function savePendingOps() {
+            try {
+                localStorage.setItem(PENDING_OPS_KEY, JSON.stringify(pendingOps));
+            } catch (e) {
+                console.warn('대기 큐 저장 오류:', e);
+            }
+        }
+
+        function setSyncStatus(mode, text) {
+            const dot = document.getElementById('syncDot');
+            const label = document.getElementById('syncText');
+            const colorMap = {
+                ok: 'bg-emerald-500',
+                pending: 'bg-amber-400',
+                error: 'bg-rose-500'
+            };
+            if (dot) dot.className = `w-2 h-2 rounded-full ${colorMap[mode] || 'bg-amber-400'}`;
+            if (label) label.textContent = text;
+        }
+
+        function updatePendingStatusText() {
+            const count = Object.keys(pendingOps).length;
+            if (!navigator.onLine) {
+                setSyncStatus('pending', count > 0 ? `오프라인 · 대기 ${count}건 (재연결 시 병합)` : '오프라인 모드 (로컬 저장)');
+            } else if (count > 0) {
+                setSyncStatus('pending', `동기화 대기 ${count}건 (자동 재시도 중)`);
+            } else if (!window.firebaseDb) {
+                setSyncStatus('pending', 'Firebase 연결 대기 중...');
+            } else {
+                setSyncStatus('ok', '실시간 항목별 동기화 중');
+            }
+        }
+
+        // 항목 단위 patch 저장 (동시 편집 충돌 최소화 + 오프라인 대기 병합)
+        function applyRemotePatch(patchMap) {
+            saveLocalAll();
+            Object.entries(patchMap).forEach(([path, val]) => {
+                pendingOps[path] = val;
+            });
+            savePendingOps();
+            updatePendingStatusText();
+
+            if (!window.firebaseDb || !navigator.onLine) return;
+            flushPendingOps();
+        }
+
+        let isFlushing = false;
+        function flushPendingOps() {
+            if (isFlushing || !window.firebaseDb || !navigator.onLine) return;
+            const keys = Object.keys(pendingOps);
+            if (!keys.length) {
+                updatePendingStatusText();
+                return;
+            }
+            isFlushing = true;
+            const snapshotToSend = { ...pendingOps };
+            const { db, ref, update } = window.firebaseDb;
+
+            update(ref(db), snapshotToSend)
+                .then(() => {
+                    Object.keys(snapshotToSend).forEach((k) => {
+                        if (pendingOps[k] === snapshotToSend[k]) {
+                            delete pendingOps[k];
+                        }
+                    });
+                    savePendingOps();
+                    isFlushing = false;
+                    updatePendingStatusText();
+                })
+                .catch((err) => {
+                    console.warn('Firebase 항목별 동기화 실패:', err);
+                    isFlushing = false;
+                    setSyncStatus('error', `저장 실패 · 대기 ${Object.keys(pendingOps).length}건 (재연결 시 재시도)`);
+                });
+        }
+
+        // 원격 컬렉션에 로컬의 미전송(pending) 변경분을 안전하게 덧입혀 병합
+        function mergeCollectionWithPending(collectionName, remoteList) {
+            const prefix = `${SHARED_PATH}/${collectionName}/`;
+            const mapById = new Map();
+            remoteList.forEach(item => {
+                if (item && item.id) mapById.set(item.id, item);
+            });
+            Object.entries(pendingOps).forEach(([path, val]) => {
+                if (!path.startsWith(prefix)) return;
+                const rel = path.slice(prefix.length);
+                const [itemId, field] = rel.split('/');
+                if (!itemId) return;
+                if (!field) {
+                    if (val === null) mapById.delete(itemId);
+                    else mapById.set(itemId, { ...val, id: itemId });
+                } else {
+                    const existing = mapById.get(itemId);
+                    if (existing) mapById.set(itemId, { ...existing, [field]: val });
+                }
+            });
+            return [...mapById.values()];
+        }
+
+        function mergePrivateWithPending(remoteList) {
+            if (!role) return remoteList;
+            const prefix = `${PRIVATE_PATH_PREFIX}/${role}/`;
+            const mapById = new Map();
+            remoteList.forEach(item => {
+                if (item && item.id) mapById.set(item.id, item);
+            });
+            Object.entries(pendingOps).forEach(([path, val]) => {
+                if (!path.startsWith(prefix)) return;
+                const rel = path.slice(prefix.length);
+                const [itemId, field] = rel.split('/');
+                if (!itemId) return;
+                if (!field) {
+                    if (val === null) mapById.delete(itemId);
+                    else mapById.set(itemId, { ...val, id: itemId });
+                } else {
+                    const existing = mapById.get(itemId);
+                    if (existing) mapById.set(itemId, { ...existing, [field]: val });
+                }
+            });
+            return [...mapById.values()];
+        }
+
+        window.addEventListener('online', () => {
+            setSyncStatus('pending', '온라인 복구 · 변경사항 병합 중...');
+            flushPendingOps();
+        });
+        window.addEventListener('offline', () => {
+            updatePendingStatusText();
+        });
+
+        let subscribed = false;
+        let privateSubscribedPath = null;
+
+        function subscribePrivateChecklist() {
+            if (!window.firebaseDb || !role) return;
+            const { db, ref, onValue } = window.firebaseDb;
+            const myPath = `${PRIVATE_PATH_PREFIX}/${role}`;
+            if (privateSubscribedPath === myPath) return;
+            privateSubscribedPath = myPath;
+
+            onValue(ref(db, myPath), (snapshot) => {
+                const raw = snapshot.val();
+                if (raw !== null && raw !== undefined) {
+                    privateList = mergePrivateWithPending(normalizeCollection(raw));
+                    saveLocalAll();
+                    renderChecklist();
+                }
             }, (err) => {
-                console.warn('Firebase 구독 오류:', err);
-                setSyncStatus(false, '오프라인 모드 (로컬 저장)');
+                console.warn('개인 준비물 구독 오류:', err);
+                setSyncStatus('error', '개인 준비물 동기화 권한 확인 필요');
             });
         }
 
+        function connectFirebase() {
+            if (!window.firebaseDb || subscribed) return;
+            subscribed = true;
+            const { db, ref, onValue } = window.firebaseDb;
+
+            onValue(ref(db, SHARED_PATH), (snapshot) => {
+                const data = snapshot.val();
+                if (data) {
+                    if (data.items !== undefined) {
+                        state.items = mergeCollectionWithPending('items', normalizeCollection(data.items));
+                    }
+                    if (data.prepChecklist !== undefined) {
+                        state.prepChecklist = mergeCollectionWithPending('prepChecklist', normalizeCollection(data.prepChecklist));
+                    }
+                    if (data.extraExpenses !== undefined) {
+                        state.extraExpenses = mergeCollectionWithPending('extraExpenses', normalizeCollection(data.extraExpenses));
+                    }
+                    if (!(`${SHARED_PATH}/totalBudget` in pendingOps) && data.totalBudget !== undefined) {
+                        state.totalBudget = Number(data.totalBudget) || 0;
+                    }
+                    if (!(`${SHARED_PATH}/mySplitRatio` in pendingOps) && data.mySplitRatio !== undefined) {
+                        state.mySplitRatio = Number(data.mySplitRatio);
+                    }
+                    saveLocalAll();
+                    renderAll();
+                }
+                flushPendingOps();
+                updatePendingStatusText();
+            }, (err) => {
+                console.warn('Firebase 공유 구독 오류:', err);
+                setSyncStatus('error', 'Firebase 연결 오류 (로컬 저장 사용 중)');
+            });
+
+            subscribePrivateChecklist();
+        }
+
         window.addEventListener('firebase-ready', connectFirebase);
+
+        function parseWmoCode(code) {
+            if (code === 0) return { icon: '☀️', text: '맑음' };
+            if ([1, 2].includes(code)) return { icon: '⛅', text: '구름 조금' };
+            if (code === 3) return { icon: '☁️', text: '흐림' };
+            if ([45, 48].includes(code)) return { icon: '🌫️', text: '안개 주의' };
+            if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return { icon: '🌧️', text: '비 예보' };
+            if ([71, 73, 75, 77, 85, 86].includes(code)) return { icon: '❄️', text: '눈 예보 (도로 주의)' };
+            if ([95, 96, 99].includes(code)) return { icon: '⛈️', text: '천둥·번개 주의' };
+            return { icon: '🌤️', text: '무난한 날씨' };
+        }
+
+        async function fetchLiveWeather() {
+            try {
+                const gnUrl = 'https://api.open-meteo.com/v1/forecast?latitude=37.7519&longitude=128.8761&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&start_date=2027-01-06&end_date=2027-01-08';
+                const pcUrl = 'https://api.open-meteo.com/v1/forecast?latitude=37.6901&longitude=128.7294&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&start_date=2027-01-08&end_date=2027-01-08';
+                const [gnRes, pcRes] = await Promise.all([fetch(gnUrl), fetch(pcUrl)]);
+                if (!gnRes.ok) throw new Error('날씨 API 응답 오류');
+                const gn = await gnRes.json();
+                const pc = pcRes.ok ? await pcRes.json() : null;
+                if (gn && gn.daily && Array.isArray(gn.daily.time)) {
+                    liveWeatherData = {
+                        1: { ...parseWmoCode(gn.daily.weather_code[0]), min: Math.round(gn.daily.temperature_2m_min[0]), max: Math.round(gn.daily.temperature_2m_max[0]), pop: gn.daily.precipitation_probability_max?.[0] ?? 0 },
+                        2: { ...parseWmoCode(gn.daily.weather_code[1]), min: Math.round(gn.daily.temperature_2m_min[1]), max: Math.round(gn.daily.temperature_2m_max[1]), pop: gn.daily.precipitation_probability_max?.[1] ?? 0 },
+                        3: {
+                            ...parseWmoCode(gn.daily.weather_code[2]),
+                            min: Math.round(gn.daily.temperature_2m_min[2]),
+                            max: Math.round(gn.daily.temperature_2m_max[2]),
+                            pop: gn.daily.precipitation_probability_max?.[2] ?? 0,
+                            pcMin: pc?.daily?.temperature_2m_min?.[0] != null ? Math.round(pc.daily.temperature_2m_min[0]) : null,
+                            pcMax: pc?.daily?.temperature_2m_max?.[0] != null ? Math.round(pc.daily.temperature_2m_max[0]) : null
+                        }
+                    };
+                    renderSchedule();
+                }
+            } catch (err) {
+                console.warn('실시간 날씨 조회 실패 (기본 예상치 표시):', err);
+            }
+        }
+
+        function calcDistanceMeters(lat1, lng1, lat2, lng2) {
+            const R = 6371000;
+            const toRad = d => d * Math.PI / 180;
+            const dLat = toRad(lat2 - lat1);
+            const dLng = toRad(lng2 - lng1);
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+            return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+        }
+
+        function estimateTravelBadge(prevItem, nextItem) {
+            if (!prevItem || !nextItem || !prevItem.lat || !prevItem.lng || !nextItem.lat || !nextItem.lng) return '';
+            const distM = calcDistanceMeters(prevItem.lat, prevItem.lng, nextItem.lat, nextItem.lng);
+            if (distM < 120) return '';
+            if (distM < 600) {
+                const walkMin = Math.max(2, Math.round(distM / 70));
+                return `🚶 도보 약 ${walkMin}분 (${distM}m)`;
+            }
+            const roadKm = (distM * 1.3) / 1000;
+            const speedKmh = roadKm > 10 ? 45 : 28;
+            const driveMin = Math.max(4, Math.round((roadKm / speedKmh) * 60) + 2);
+            return `🚗 자차 약 ${driveMin}분 · ${roadKm.toFixed(1)}km`;
+        }
 
         function initMap() {
             const mapEl = document.getElementById('map');
@@ -619,15 +961,6 @@
                 attribution: '&copy; Google'
             }).addTo(map);
             markersLayer = L.layerGroup().addTo(map);
-        }
-
-        function calcDistanceMeters(lat1, lng1, lat2, lng2) {
-            const R = 6371000;
-            const toRad = d => d * Math.PI / 180;
-            const dLat = toRad(lat2 - lat1);
-            const dLng = toRad(lng2 - lng1);
-            const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
-            return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
         }
 
         function findNearestParking(lat, lng) {
@@ -670,7 +1003,7 @@
                         iconAnchor: [14, 14]
                     });
                     const marker = L.marker(ll, { icon }).addTo(markersLayer);
-                    marker.bindPopup(`<div style="font-family:Pretendard,sans-serif;font-size:12px;"><b>${idx + 1}. ${item.title}</b><br><span style="color:#64748b;">${item.time || ''}</span></div>`);
+                    marker.bindPopup(`<div style="font-family:Pretendard,sans-serif;font-size:12px;"><b>${idx + 1}. ${escapeHtml(item.title)}</b><br><span style="color:#64748b;">${escapeHtml(item.time || '')}</span></div>`);
                     marker.on('click', () => {
                         selectedItemId = item.id;
                         renderMapSelectedCard(item, idx + 1);
@@ -700,10 +1033,8 @@
                         iconAnchor: [13, 13]
                     });
                     const pMarker = L.marker(ll, { icon: pIcon }).addTo(markersLayer);
-                    pMarker.bindPopup(`<div style="font-family:Pretendard,sans-serif;font-size:12px;"><b>🅿️ ${p.name}</b><br><span style="color:#64748b;">${p.fee}</span></div>`);
-                    pMarker.on('click', () => {
-                        renderMapParkingCard(p);
-                    });
+                    pMarker.bindPopup(`<div style="font-family:Pretendard,sans-serif;font-size:12px;"><b>🅿️ ${escapeHtml(p.name)}</b><br><span style="color:#64748b;">${escapeHtml(p.fee)}</span></div>`);
+                    pMarker.on('click', () => renderMapParkingCard(p));
                 });
             }
 
@@ -714,9 +1045,7 @@
 
             if (showSchedule && dayItems.length) {
                 const firstMatch = dayItems.find(i => i.id === selectedItemId) || dayItems[0];
-                if (firstMatch) {
-                    renderMapSelectedCard(firstMatch, dayItems.indexOf(firstMatch) + 1);
-                }
+                if (firstMatch) renderMapSelectedCard(firstMatch, dayItems.indexOf(firstMatch) + 1);
             } else if (showParking) {
                 renderMapParkingCard(PARKING_SPOTS.find(p => p.day === currentDay) || PARKING_SPOTS[0]);
             }
@@ -734,12 +1063,12 @@
                         <div class="flex items-center gap-2 mb-1 flex-wrap">
                             <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-bold">🅿️ 주차장</span>
                             <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${theme.badge}">${p.day}일차</span>
-                            <span class="text-xs font-semibold text-slate-500">${p.place}</span>
+                            <span class="text-xs font-semibold text-slate-500">${escapeHtml(p.place)}</span>
                         </div>
-                        <h3 class="text-base font-bold text-slate-900">${p.name}</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">${p.address}</p>
-                        <p class="text-xs font-semibold text-slate-700 mt-1.5">요금: ${p.fee}</p>
-                        <p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2 mt-1.5">${p.tip}</p>
+                        <h3 class="text-base font-bold text-slate-900">${escapeHtml(p.name)}</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(p.address)}</p>
+                        <p class="text-xs font-semibold text-slate-700 mt-1.5">요금: ${escapeHtml(p.fee)}</p>
+                        <p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2 mt-1.5">${escapeHtml(p.tip)}</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 mt-3 pt-3 border-t border-slate-100">
@@ -763,23 +1092,23 @@
                     <div class="flex-1 min-w-0">
                         <div class="flex items-center gap-2 mb-1 flex-wrap">
                             <span class="w-5 h-5 rounded-full text-white text-[11px] font-bold flex items-center justify-center" style="background:${theme.color}">${orderNum}</span>
-                            <span class="text-xs font-extrabold" style="color:${theme.color}">${item.time || '--:--'}</span>
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${CATEGORY_STYLE[item.category] || CATEGORY_STYLE['기타']}">${item.category || '기타'}</span>
+                            <span class="text-xs font-extrabold" style="color:${theme.color}">${escapeHtml(item.time || '--:--')}</span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${CATEGORY_STYLE[item.category] || CATEGORY_STYLE['기타']}">${escapeHtml(item.category || '기타')}</span>
                         </div>
-                        <h3 class="text-base font-bold text-slate-900">${item.title}</h3>
-                        ${item.address ? `<p class="text-xs text-slate-500 mt-0.5">${item.address}</p>` : ''}
-                        ${item.memo ? `<p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2.5 mt-2">${item.memo}</p>` : ''}
+                        <h3 class="text-base font-bold text-slate-900">${escapeHtml(item.title)}</h3>
+                        ${item.address ? `<p class="text-xs text-slate-500 mt-0.5">${escapeHtml(item.address)}</p>` : ''}
+                        ${item.memo ? `<p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2.5 mt-2">${escapeHtml(item.memo)}</p>` : ''}
                         ${nearest ? `
                         <div class="mt-2 bg-slate-900 text-white rounded-xl p-2.5 text-xs flex items-center justify-between gap-2">
                             <div class="min-w-0">
-                                <p class="font-bold truncate">🅿️ 가까운 주차: ${nearest.name}</p>
-                                <p class="text-[11px] text-slate-300 mt-0.5">${distLabel} · ${nearest.fee}</p>
+                                <p class="font-bold truncate">🅿️ 가까운 주차: ${escapeHtml(nearest.name)}</p>
+                                <p class="text-[11px] text-slate-300 mt-0.5">${distLabel} · ${escapeHtml(nearest.fee)}</p>
                             </div>
                             <a href="https://map.naver.com/p/search/${encodeURIComponent(nearest.address)}" target="_blank" rel="noopener noreferrer"
                                 class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-bold shrink-0 text-[11px]">주차 길찾기</a>
                         </div>` : ''}
                     </div>
-                    <button onclick="openEditModal('${item.id}')" class="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-500 text-sm shrink-0">✏️</button>
+                    <button onclick="openEditModal('${escapeAttr(item.id)}')" class="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-500 text-sm shrink-0">✏️</button>
                 </div>
                 <div class="flex items-center gap-2 mt-3 pt-3 border-t border-slate-100">
                     <a href="${naverUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100">네이버지도</a>
@@ -799,12 +1128,12 @@
                 <article class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 ${theme.border}">
                     <div class="flex items-center gap-2 mb-1">
                         <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${theme.badge}">${p.day}일차</span>
-                        <span class="text-xs font-bold text-slate-500">${p.place}</span>
+                        <span class="text-xs font-bold text-slate-500">${escapeHtml(p.place)}</span>
                     </div>
-                    <h3 class="text-base font-bold text-slate-900">🅿️ ${p.name}</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">${p.address}</p>
-                    <p class="text-xs font-semibold text-slate-700 mt-2">요금: ${p.fee}</p>
-                    <p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2 mt-1.5">${p.tip}</p>
+                    <h3 class="text-base font-bold text-slate-900">🅿️ ${escapeHtml(p.name)}</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(p.address)}</p>
+                    <p class="text-xs font-semibold text-slate-700 mt-2">요금: ${escapeHtml(p.fee)}</p>
+                    <p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2 mt-1.5">${escapeHtml(p.tip)}</p>
                     <div class="flex items-center gap-2 mt-3 pt-2.5 border-t border-slate-100">
                         <a href="${naverUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100">네이버지도 길찾기</a>
                         <a href="${kakaoUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 hover:bg-amber-100">카카오맵 길찾기</a>
@@ -818,10 +1147,7 @@
             if (!container) return;
             const theme = DAY_THEMES[currentDay] || DAY_THEMES[1];
             const spots = SPARE_TIME_SPOTS[currentDay] || [];
-            if (!spots.length) {
-                container.innerHTML = '';
-                return;
-            }
+            if (!spots.length) { container.innerHTML = ''; return; }
             container.innerHTML = `
                 <div class="bg-white rounded-2xl p-4 shadow-sm border border-dashed border-slate-300">
                     <div class="flex items-center justify-between mb-3">
@@ -839,13 +1165,9 @@
                             const kakaoUrl = `https://map.kakao.com/link/search/${encodeURIComponent(s.query)}`;
                             return `
                             <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div class="min-w-0">
-                                        <p class="text-sm font-bold text-slate-900">${s.title}</p>
-                                        <p class="text-[11px] font-semibold mt-0.5" style="color:${theme.color}">⏰ ${s.timing}</p>
-                                        <p class="text-xs text-slate-600 mt-1">${s.point}</p>
-                                    </div>
-                                </div>
+                                <p class="text-sm font-bold text-slate-900">${escapeHtml(s.title)}</p>
+                                <p class="text-[11px] font-semibold mt-0.5" style="color:${theme.color}">⏰ ${escapeHtml(s.timing)}</p>
+                                <p class="text-xs text-slate-600 mt-1">${escapeHtml(s.point)}</p>
                                 <div class="flex items-center gap-1.5 mt-2.5">
                                     <a href="${naverUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100">네이버지도</a>
                                     <a href="${kakaoUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100">카카오맵</a>
@@ -865,21 +1187,30 @@
                 const dayNum = Number(btn.dataset.day);
                 const t = DAY_THEMES[dayNum] || DAY_THEMES[1];
                 const active = dayNum === currentDay;
-                btn.className = `day-btn px-4 py-2 rounded-2xl text-sm font-bold shrink-0 transition ${active ? t.btnActive : t.btnInactive}`;
+                const dItems = state.items.filter(i => Number(i.day) === dayNum);
+                const dDone = dItems.filter(i => i.done).length;
+                btn.className = `day-btn px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold shrink-0 transition ${active ? t.btnActive : t.btnInactive}`;
+                btn.innerHTML = `${t.name} <span class="ml-1 text-[11px] opacity-85">(${dDone}/${dItems.length})</span>`;
             });
 
             const weatherEl = document.getElementById('weatherBanner');
             if (weatherEl) {
+                const live = liveWeatherData ? liveWeatherData[currentDay] : null;
+                const wIcon = live ? live.icon : theme.weatherIcon;
+                const wTitle = live ? `${live.text} (실시간 예보 · 강수확률 ${live.pop}%)` : theme.weatherTitle;
+                const wTemp = live
+                    ? (currentDay === 3 && live.pcMin != null ? `강릉 ${live.min}~${live.max}°C / 평창 ${live.pcMin}~${live.pcMax}°C` : `최저 ${live.min}°C / 최고 ${live.max}°C`)
+                    : theme.temp;
                 weatherEl.className = `rounded-2xl p-4 text-white shadow-sm flex items-center justify-between gap-3 bg-gradient-to-r ${theme.gradient}`;
                 weatherEl.innerHTML = `
                     <div>
-                        <p class="text-[11px] font-bold opacity-90">${theme.name} 강릉 예상 날씨</p>
-                        <p class="text-sm font-extrabold mt-0.5">${theme.weatherTitle}</p>
-                        <p class="text-xs opacity-90 mt-0.5">${theme.tip}</p>
+                        <p class="text-[11px] font-bold opacity-90">${theme.name} ${live ? '실시간 날씨' : '강릉 예상 날씨'}</p>
+                        <p class="text-sm font-extrabold mt-0.5">${escapeHtml(wTitle)}</p>
+                        <p class="text-xs opacity-90 mt-0.5">${escapeHtml(theme.tip)}</p>
                     </div>
                     <div class="text-right shrink-0">
-                        <div class="text-2xl leading-none">${theme.weatherIcon}</div>
-                        <div class="text-xs font-bold mt-1 whitespace-nowrap">${theme.temp}</div>
+                        <div class="text-2xl leading-none">${wIcon}</div>
+                        <div class="text-xs font-bold mt-1 whitespace-nowrap">${escapeHtml(wTemp)}</div>
                     </div>
                 `;
             }
@@ -896,39 +1227,51 @@
                 return;
             }
 
-            list.innerHTML = items.map(item => {
+            list.innerHTML = items.map((item, idx) => {
                 const catClass = CATEGORY_STYLE[item.category] || CATEGORY_STYLE['기타'];
                 const mapQuery = getMapQuery(item);
                 const naverUrl = `https://map.naver.com/p/search/${encodeURIComponent(mapQuery)}`;
                 const kakaoUrl = `https://map.kakao.com/link/search/${encodeURIComponent(mapQuery)}`;
                 const isSelected = selectedItemId === item.id;
                 const costBadge = Number(item.cost) > 0
-                    ? `₩ ${Number(item.cost).toLocaleString()}원 (${item.payer || '소영'})`
+                    ? `₩ ${Number(item.cost).toLocaleString()}원 (${escapeHtml(item.payer || '소영')})`
                     : '₩ 경비 입력';
+                const travelText = idx > 0 ? estimateTravelBadge(items[idx - 1], item) : '';
+                const travelDivider = travelText ? `
+                    <div class="flex items-center justify-center my-1">
+                        <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 shadow-xs">
+                            ${travelText}
+                        </span>
+                    </div>` : '';
 
-                return `
-                <article class="bg-white rounded-2xl p-4 shadow-sm border ${theme.border} ${isSelected ? 'ring-2 ring-sky-200 border-sky-400' : 'border-slate-200'} transition">
-                    <div class="flex items-start justify-between gap-2">
+                return `${travelDivider}
+                <article class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border ${theme.border} ${isSelected ? 'ring-2 ring-sky-200 border-sky-400' : 'border-slate-200'} ${item.done ? 'opacity-70 bg-slate-50/70' : ''} transition">
+                    <div class="flex items-start justify-between gap-2.5">
+                        <label class="pt-1 shrink-0 flex items-center justify-center cursor-pointer" title="방문 완료 체크">
+                            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleItemDone('${escapeAttr(item.id)}')"
+                                class="w-5 h-5 accent-emerald-600 rounded-md cursor-pointer" />
+                        </label>
                         <div class="flex-1 min-w-0">
                             <div class="flex items-center gap-2 mb-1 flex-wrap">
-                                <span class="text-xs font-extrabold" style="color:${theme.color}">${item.time || '--:--'}</span>
-                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${catClass}">${item.category || '기타'}</span>
+                                <span class="text-xs font-extrabold" style="color:${theme.color}">${escapeHtml(item.time || '--:--')}</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${catClass}">${escapeHtml(item.category || '기타')}</span>
+                                ${item.done ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">완료</span>` : ''}
                             </div>
-                            <h3 class="text-base font-bold text-slate-900 break-words">${item.title}</h3>
-                            ${item.address ? `<p class="text-xs text-slate-500 mt-0.5 break-words">${item.address}</p>` : ''}
-                            ${item.memo ? `<p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2.5 mt-2 leading-relaxed">${item.memo}</p>` : ''}
+                            <h3 class="text-sm sm:text-base font-bold break-words ${item.done ? 'line-through text-slate-400' : 'text-slate-900'}">${escapeHtml(item.title)}</h3>
+                            ${item.address ? `<p class="text-xs text-slate-500 mt-0.5 break-words">${escapeHtml(item.address)}</p>` : ''}
+                            ${item.memo ? `<p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2.5 mt-2 leading-relaxed">${escapeHtml(item.memo)}</p>` : ''}
                         </div>
-                        <button onclick="openEditModal('${item.id}')" title="일정 수정"
-                            class="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-500 shrink-0 text-sm">✏️</button>
+                        <button onclick="openEditModal('${escapeAttr(item.id)}')" title="일정 수정"
+                            class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-500 shrink-0 text-sm">✏️</button>
                     </div>
                     <div class="flex items-center gap-2 mt-3 pt-3 border-t border-slate-100 flex-wrap">
                         <a href="${naverUrl}" target="_blank" rel="noopener noreferrer"
-                            class="text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100">네이버지도</a>
+                            class="text-xs font-bold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100">네이버지도</a>
                         <a href="${kakaoUrl}" target="_blank" rel="noopener noreferrer"
-                            class="text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 hover:bg-amber-100">카카오맵</a>
+                            class="text-xs font-bold px-3 py-2 rounded-xl bg-amber-50 text-amber-800 hover:bg-amber-100">카카오맵</a>
                         ${role === 'admin' ? `
-                        <button onclick="openQuickCost('${item.id}')"
-                            class="ml-auto text-xs font-bold px-3 py-1.5 rounded-xl ${Number(item.cost) > 0 ? 'bg-slate-900 text-white' : 'bg-sky-50 text-sky-700 border border-sky-200'}">
+                        <button onclick="openQuickCost('${escapeAttr(item.id)}')"
+                            class="ml-auto text-xs font-bold px-3 py-2 rounded-xl ${Number(item.cost) > 0 ? 'bg-slate-900 text-white' : 'bg-sky-50 text-sky-700 border border-sky-200'}">
                             ${costBadge}
                         </button>` : ''}
                     </div>
@@ -941,28 +1284,76 @@
 
         function renderChecklist() {
             const container = document.getElementById('checklistContainer');
+            const sharedReserve = state.prepChecklist.filter(c => c.category === '예약');
+            const sharedConfirm = state.prepChecklist.filter(c => c.category === '확인');
+
             const groups = [
-                { key: '예약', title: '예약 (공유)', filter: c => c.category === '예약' },
-                { key: '확인', title: '확인 (공유)', filter: c => c.category === '확인' },
-                { key: '개인', title: '내 준비물 (비공개)', filter: c => c.category === '개인' && c.owner === role }
+                {
+                    key: '예약',
+                    title: '예약 (공유)',
+                    icon: '📅',
+                    list: sharedReserve,
+                    isPrivate: false,
+                    cardClass: 'border-sky-200 border-l-4 border-l-sky-500',
+                    badgeClass: 'bg-sky-100 text-sky-700',
+                    accentClass: 'accent-sky-600',
+                    inputClass: 'focus:border-sky-500',
+                    btnClass: 'bg-sky-50 hover:bg-sky-100 text-sky-600'
+                },
+                {
+                    key: '확인',
+                    title: '확인 (공유)',
+                    icon: '✅',
+                    list: sharedConfirm,
+                    isPrivate: false,
+                    cardClass: 'border-amber-200 border-l-4 border-l-amber-500',
+                    badgeClass: 'bg-amber-100 text-amber-700',
+                    accentClass: 'accent-amber-500',
+                    inputClass: 'focus:border-amber-500',
+                    btnClass: 'bg-amber-50 hover:bg-amber-100 text-amber-700'
+                },
+                {
+                    key: '개인',
+                    title: '내 준비물 (비공개)',
+                    icon: '🔒',
+                    list: privateList,
+                    isPrivate: true,
+                    cardClass: 'border-violet-200 border-l-4 border-l-violet-500',
+                    badgeClass: 'bg-violet-100 text-violet-700',
+                    accentClass: 'accent-violet-600',
+                    inputClass: 'focus:border-violet-500',
+                    btnClass: 'bg-violet-50 hover:bg-violet-100 text-violet-700'
+                }
             ];
 
-            container.innerHTML = groups.map(g => {
-                const list = state.prepChecklist.filter(g.filter);
-                return `
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
-                    <h3 class="text-sm font-bold text-slate-900 mb-3">${g.title} <span class="text-slate-400 font-normal">(${list.filter(x => x.done).length}/${list.length})</span></h3>
+            container.innerHTML = groups.map(g => `
+                <div class="bg-white rounded-2xl p-4 shadow-sm border ${g.cardClass}">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                            <span>${g.icon}</span>
+                            <span>${g.title}</span>
+                        </h3>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${g.badgeClass}">
+                            ${g.list.filter(x => x.done).length}/${g.list.length}
+                        </span>
+                    </div>
                     <div class="space-y-2">
-                        ${list.length ? list.map(c => `
+                        ${g.list.length ? g.list.map(c => `
                         <div class="flex items-center gap-2.5">
-                            <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleCheck('${c.id}')"
-                                class="w-4 h-4 accent-sky-600 rounded shrink-0" />
-                            <span class="flex-1 text-sm ${c.done ? 'line-through text-slate-400' : 'text-slate-800'}">${c.text}</span>
-                            <button onclick="deleteCheck('${c.id}')" class="text-xs text-slate-400 hover:text-rose-500 px-1.5">삭제</button>
+                            <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleCheck('${escapeAttr(c.id)}', ${g.isPrivate})"
+                                class="w-4 h-4 ${g.accentClass} rounded shrink-0" />
+                            <span class="flex-1 text-sm ${c.done ? 'line-through text-slate-400' : 'text-slate-800'}">${escapeHtml(c.text)}</span>
+                            <button onclick="deleteCheck('${escapeAttr(c.id)}', ${g.isPrivate})" class="text-xs text-slate-400 hover:text-rose-500 px-1.5">삭제</button>
                         </div>`).join('') : `<p class="text-xs text-slate-400">항목이 없습니다.</p>`}
                     </div>
-                </div>`;
-            }).join('');
+                    <div class="flex items-center gap-2 mt-3 pt-2.5 border-t border-slate-100">
+                        <input type="text" id="inlineCheck-${g.key}" placeholder="여기에 바로 입력해서 추가..."
+                            onkeydown="if(event.key==='Enter') addInlineCheck('${g.key}', ${g.isPrivate})"
+                            class="flex-1 text-sm bg-transparent border-b border-slate-300 ${g.inputClass} focus:outline-none py-1 px-1" />
+                        <button onclick="addInlineCheck('${g.key}', ${g.isPrivate})"
+                            class="w-7 h-7 rounded-lg ${g.btnClass} font-bold text-base flex items-center justify-center shrink-0">+</button>
+                    </div>
+                </div>`).join('');
         }
 
         function renderBudget() {
@@ -1001,17 +1392,27 @@
                 settleEl.textContent = '정산 완료 (금액 딱 맞음!)';
             }
 
+            const sharedNoteEl = document.getElementById('sharedPaidNote');
+            if (sharedNoteEl) {
+                if (sharedPaid > 0) {
+                    sharedNoteEl.textContent = `※ 공동 결제 ${sharedPaid.toLocaleString()}원은 정산 차액 계산에서 제외되어 총 지출에만 포함됩니다.`;
+                    sharedNoteEl.classList.remove('hidden');
+                } else {
+                    sharedNoteEl.classList.add('hidden');
+                }
+            }
+
             const extraListEl = document.getElementById('extraExpenseList');
             extraListEl.innerHTML = state.extraExpenses.length
                 ? state.extraExpenses.map(e => `
                 <div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2 text-sm">
                     <div>
-                        <span class="font-bold text-slate-800">${e.title}</span>
-                        <span class="text-xs text-slate-500 ml-1">${e.category} · ${e.payer}</span>
+                        <span class="font-bold text-slate-800">${escapeHtml(e.title)}</span>
+                        <span class="text-xs text-slate-500 ml-1">${escapeHtml(e.category)} · ${escapeHtml(e.payer)}</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="font-bold text-slate-900">${Number(e.cost).toLocaleString()}원</span>
-                        <button onclick="deleteExtra('${e.id}')" class="text-xs text-rose-500 hover:underline">삭제</button>
+                        <button onclick="deleteExtra('${escapeAttr(e.id)}')" class="text-xs text-rose-500 hover:underline">삭제</button>
                     </div>
                 </div>`).join('')
                 : `<p class="text-xs text-slate-400">기록된 일정 외 지출이 없습니다.</p>`;
@@ -1022,7 +1423,7 @@
             catEl.innerHTML = Object.keys(catMap).length
                 ? Object.entries(catMap).map(([k, v]) => `
                 <div class="flex items-center justify-between py-1.5 border-b border-slate-100 last:border-0">
-                    <span class="font-medium text-slate-700">${k}</span>
+                    <span class="font-medium text-slate-700">${escapeHtml(k)}</span>
                     <span class="font-bold text-slate-900">${v.toLocaleString()}원</span>
                 </div>`).join('')
                 : `<p class="text-xs text-slate-400">지출 내역이 없습니다.</p>`;
@@ -1035,8 +1436,10 @@
                 return;
             }
             modal.classList.add('hidden');
+            loadPrivateLocal();
+            subscribePrivateChecklist();
             const isAdmin = role === 'admin';
-            document.getElementById('roleBadge').textContent = isAdmin ? '관리자' : '일반';
+            document.getElementById('roleBadge').textContent = isAdmin ? '소영' : '경준';
             document.getElementById('roleBadge').className = isAdmin
                 ? 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700'
                 : 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
@@ -1050,6 +1453,7 @@
 
         function switchTab(tab) {
             currentTab = tab;
+            setSummaryExpanded(tab === 'schedule');
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 const active = btn.dataset.tab === tab;
                 btn.classList.toggle('bg-sky-600', active);
@@ -1071,13 +1475,125 @@
         }
 
         function renderAll() {
+            renderTopSummary();
             renderSchedule();
             renderParking();
             renderChecklist();
             renderBudget();
         }
 
-        // 전역 핸들러
+        function renderTopSummary() {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const start = new Date(2027, 0, 6);
+            const diffDays = Math.ceil((start - today) / (1000 * 60 * 60 * 24));
+            const badgeEl = document.getElementById('dDayBadge');
+            const textEl = document.getElementById('dDayText');
+            if (badgeEl && textEl) {
+                if (diffDays > 0) {
+                    badgeEl.textContent = `D-${diffDays}`;
+                    textEl.textContent = '2027.01.06(수) 강릉 출발!';
+                } else if (diffDays === 0) {
+                    badgeEl.textContent = 'D-DAY';
+                    textEl.textContent = '오늘 강릉 출발! 즐거운 여행 되세요';
+                } else if (diffDays >= -2) {
+                    badgeEl.textContent = `${Math.abs(diffDays) + 1}일차`;
+                    textEl.textContent = '강릉 여행 중!';
+                } else {
+                    badgeEl.textContent = `D+${Math.abs(diffDays)}`;
+                    textEl.textContent = '강릉 여행 완료!';
+                }
+            }
+            updateDayProgressCards();
+        }
+
+        function updateDayProgressCards() {
+            const grid = document.getElementById('dayProgressGrid');
+            if (!grid) return;
+            grid.innerHTML = [1, 2, 3].map(dayNum => {
+                const t = DAY_THEMES[dayNum];
+                const dItems = (state.items || []).filter(i => Number(i.day) === dayNum);
+                const total = dItems.length;
+                const done = dItems.filter(i => i.done).length;
+                const pct = total ? Math.round((done / total) * 100) : 0;
+                const isActive = currentDay === dayNum && currentTab === 'schedule';
+                return `
+                <button onclick="selectDayAndOpenSchedule(${dayNum})"
+                    class="text-left bg-white rounded-2xl p-3 shadow-sm border transition ${isActive ? 'border-slate-400 ring-1 ring-slate-200' : 'border-slate-200 hover:border-slate-300'}">
+                    <div class="flex items-center justify-between gap-1 mb-1.5">
+                        <span class="text-xs font-extrabold ${t.textColor}">${dayNum}일차</span>
+                        <span class="text-[11px] font-bold text-slate-600">${done}/${total}</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full ${t.barColor} rounded-full transition-all duration-300" style="width:${pct}%"></div>
+                    </div>
+                    <p class="text-[10px] font-semibold text-slate-400 mt-1">${pct}% 완료</p>
+                </button>`;
+            }).join('');
+        }
+
+        window.selectDayAndOpenSchedule = (dayNum) => {
+            currentDay = dayNum;
+            switchTab('schedule');
+            renderSchedule();
+            updateDayProgressCards();
+        };
+
+        window.toggleItemDone = (id) => {
+            const item = state.items.find(i => i.id === id);
+            if (!item) return;
+            item.done = !item.done;
+            applyRemotePatch({ [`${SHARED_PATH}/items/${item.id}/done`]: item.done });
+            renderSchedule();
+            updateDayProgressCards();
+        };
+
+        window.toggleCheck = (id, isPrivate) => {
+            const list = isPrivate ? privateList : state.prepChecklist;
+            const item = list.find(x => x.id === id);
+            if (!item) return;
+            item.done = !item.done;
+            const path = isPrivate
+                ? `${PRIVATE_PATH_PREFIX}/${role}/${item.id}/done`
+                : `${SHARED_PATH}/prepChecklist/${item.id}/done`;
+            applyRemotePatch({ [path]: item.done });
+            renderChecklist();
+        };
+
+        window.deleteCheck = (id, isPrivate) => {
+            if (isPrivate) {
+                privateList = privateList.filter(x => x.id !== id);
+                applyRemotePatch({ [`${PRIVATE_PATH_PREFIX}/${role}/${id}`]: null });
+            } else {
+                state.prepChecklist = state.prepChecklist.filter(x => x.id !== id);
+                applyRemotePatch({ [`${SHARED_PATH}/prepChecklist/${id}`]: null });
+            }
+            renderChecklist();
+        };
+
+        window.addInlineCheck = (category, isPrivate) => {
+            const input = document.getElementById(`inlineCheck-${category}`);
+            if (!input) return;
+            const text = input.value.trim();
+            if (!text) return;
+            if (isPrivate) {
+                const newItem = { id: 'priv-' + Date.now(), text, done: false };
+                privateList.push(newItem);
+                applyRemotePatch({ [`${PRIVATE_PATH_PREFIX}/${role}/${newItem.id}`]: newItem });
+            } else {
+                const newItem = { id: 'chk-' + Date.now(), category, text, done: false };
+                state.prepChecklist.push(newItem);
+                applyRemotePatch({ [`${SHARED_PATH}/prepChecklist/${newItem.id}`]: newItem });
+            }
+            renderChecklist();
+        };
+
+        window.deleteExtra = (id) => {
+            state.extraExpenses = state.extraExpenses.filter(e => e.id !== id);
+            applyRemotePatch({ [`${SHARED_PATH}/extraExpenses/${id}`]: null });
+            renderBudget();
+        };
+
         window.openEditModal = (id) => {
             const item = state.items.find(i => i.id === id);
             if (!item) return;
@@ -1090,7 +1606,7 @@
             document.getElementById('fCategory').value = item.category || '식비';
             document.getElementById('fMemo').value = item.memo || '';
             document.getElementById('fPayer').value = item.payer || '소영';
-            document.getElementById('fCost').value = item.cost || 0;
+            document.getElementById('fCost').value = item.cost || '';
             document.getElementById('deleteItemBtn').classList.remove('hidden');
             document.getElementById('itemModal').classList.remove('hidden');
         };
@@ -1105,27 +1621,6 @@
             document.getElementById('quickCostModal').classList.remove('hidden');
         };
 
-        window.toggleCheck = (id) => {
-            const c = state.prepChecklist.find(x => x.id === id);
-            if (!c) return;
-            c.done = !c.done;
-            saveState();
-            renderChecklist();
-        };
-
-        window.deleteCheck = (id) => {
-            state.prepChecklist = state.prepChecklist.filter(x => x.id !== id);
-            saveState();
-            renderChecklist();
-        };
-
-        window.deleteExtra = (id) => {
-            state.extraExpenses = state.extraExpenses.filter(e => e.id !== id);
-            saveState();
-            renderBudget();
-        };
-
-        // 이벤트 바인딩
         document.getElementById('loginBtn').addEventListener('click', () => {
             const code = document.getElementById('codeInput').value.trim();
             if (code === ADMIN_CODE) role = 'admin';
@@ -1146,6 +1641,7 @@
         document.getElementById('logoutBtn').addEventListener('click', () => {
             sessionStorage.removeItem('gn_role');
             role = null;
+            privateSubscribedPath = null;
             document.getElementById('codeInput').value = '';
             applyRoleUI();
         });
@@ -1158,6 +1654,7 @@
             btn.addEventListener('click', () => {
                 currentDay = Number(btn.dataset.day);
                 renderSchedule();
+                updateDayProgressCards();
             });
         });
 
@@ -1205,7 +1702,7 @@
             if (editingItemId) {
                 const idx = state.items.findIndex(i => i.id === editingItemId);
                 if (idx >= 0) {
-                    state.items[idx] = {
+                    const updated = {
                         ...state.items[idx],
                         ...payload,
                         ...(role === 'admin' ? {
@@ -1213,25 +1710,29 @@
                             cost: Number(document.getElementById('fCost').value) || 0
                         } : {})
                     };
+                    state.items[idx] = updated;
+                    applyRemotePatch({ [`${SHARED_PATH}/items/${updated.id}`]: updated });
                 }
             } else {
-                state.items.push({
+                const newItem = {
                     id: 'item-' + Date.now(),
                     ...payload,
                     payer: role === 'admin' ? document.getElementById('fPayer').value : '소영',
                     cost: role === 'admin' ? (Number(document.getElementById('fCost').value) || 0) : 0
-                });
+                };
+                state.items.push(newItem);
+                applyRemotePatch({ [`${SHARED_PATH}/items/${newItem.id}`]: newItem });
             }
             document.getElementById('itemModal').classList.add('hidden');
-            saveState();
             renderAll();
         });
 
         document.getElementById('deleteItemBtn').addEventListener('click', () => {
             if (!editingItemId) return;
-            state.items = state.items.filter(i => i.id !== editingItemId);
+            const targetId = editingItemId;
+            state.items = state.items.filter(i => i.id !== targetId);
             document.getElementById('itemModal').classList.add('hidden');
-            saveState();
+            applyRemotePatch({ [`${SHARED_PATH}/items/${targetId}`]: null });
             renderAll();
         });
 
@@ -1245,7 +1746,10 @@
             item.payer = document.getElementById('qPayer').value;
             item.cost = Number(document.getElementById('qCost').value) || 0;
             document.getElementById('quickCostModal').classList.add('hidden');
-            saveState();
+            applyRemotePatch({
+                [`${SHARED_PATH}/items/${item.id}/payer`]: item.payer,
+                [`${SHARED_PATH}/items/${item.id}/cost`]: item.cost
+            });
             renderAll();
         });
 
@@ -1253,15 +1757,16 @@
             const text = document.getElementById('checkInput').value.trim();
             if (!text) return;
             const category = document.getElementById('checkCategory').value;
-            state.prepChecklist.push({
-                id: 'chk-' + Date.now(),
-                category,
-                text,
-                done: false,
-                owner: category === '개인' ? role : 'shared'
-            });
+            if (category === '개인') {
+                const newItem = { id: 'priv-' + Date.now(), text, done: false };
+                privateList.push(newItem);
+                applyRemotePatch({ [`${PRIVATE_PATH_PREFIX}/${role}/${newItem.id}`]: newItem });
+            } else {
+                const newItem = { id: 'chk-' + Date.now(), category, text, done: false };
+                state.prepChecklist.push(newItem);
+                applyRemotePatch({ [`${SHARED_PATH}/prepChecklist/${newItem.id}`]: newItem });
+            }
             document.getElementById('checkInput').value = '';
-            saveState();
             renderChecklist();
         });
 
@@ -1269,35 +1774,52 @@
             const title = document.getElementById('extraTitle').value.trim();
             const cost = Number(document.getElementById('extraCost').value) || 0;
             if (!title || cost <= 0) return;
-            state.extraExpenses.push({
+            const newExtra = {
                 id: 'ext-' + Date.now(),
                 title,
                 cost,
                 payer: document.getElementById('extraPayer').value,
                 category: document.getElementById('extraCategory').value
-            });
+            };
+            state.extraExpenses.push(newExtra);
             document.getElementById('extraTitle').value = '';
             document.getElementById('extraCost').value = '';
-            saveState();
+            applyRemotePatch({ [`${SHARED_PATH}/extraExpenses/${newExtra.id}`]: newExtra });
             renderBudget();
         });
 
         document.getElementById('ratioSlider').addEventListener('input', (e) => {
             state.mySplitRatio = Number(e.target.value);
-            saveState();
+            applyRemotePatch({ [`${SHARED_PATH}/mySplitRatio`]: state.mySplitRatio });
             renderBudget();
         });
 
+        document.getElementById('toggleSummaryBtn').addEventListener('click', () => {
+            setSummaryExpanded(!summaryExpanded);
+        });
+
         document.getElementById('editBudgetBtn').addEventListener('click', () => {
-            const val = prompt('총 예산을 입력해 주세요 (숫자만):', state.totalBudget || 600000);
-            if (val !== null && !isNaN(Number(val))) {
-                state.totalBudget = Number(val);
-                saveState();
+            document.getElementById('budgetInput').value = state.totalBudget || 600000;
+            document.getElementById('budgetModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('budgetInput').focus(), 50);
+        });
+
+        document.getElementById('closeBudgetModalBtn').addEventListener('click', () => {
+            document.getElementById('budgetModal').classList.add('hidden');
+        });
+
+        document.getElementById('saveBudgetModalBtn').addEventListener('click', () => {
+            const val = Number(document.getElementById('budgetInput').value);
+            if (!isNaN(val) && val >= 0) {
+                state.totalBudget = val;
+                applyRemotePatch({ [`${SHARED_PATH}/totalBudget`]: state.totalBudget });
                 renderBudget();
             }
+            document.getElementById('budgetModal').classList.add('hidden');
         });
 
         applyRoleUI();
+        fetchLiveWeather();
         if (window.firebaseDb) connectFirebase();
     </script>
 </body>
